@@ -1,23 +1,32 @@
 #!name = 腾讯视频
 #!desc = 不负好时光 [不负好广告]
 #!openUrl = https://apps.apple.com/app/id458318329
-#!author = ZenmoFeiShi[https://github.com/ZenmoFeiShi]
+#!author = ZenmoFeiShi[https://github.com/ZenmoFeiShi], Hey-sayiwanna[https://github.com/Hey-sayiwanna]
 #!tag = 去广告
 #!system = 
 #!system_version = 
 #!loon_version = 3.5.3(1014)
 #!homepage = https://loonlab.103516.xyz/Plugin/
 #!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TencentVideo.png
-#!date = 2026-11-03 22:00
+#!date = 2026-12-02 18:00
 
 # 2026-11-03
 # https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TxvideoAD.snippet
+# 2026-12-01
+# https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.sgmodule
 
 # 去除开屏广告、视频播放前广告、底部的多余Tab栏、我的页面美化、我的界面顶部广告
+
+[Argument]
+cut_tabs = input, "1", tag = 精简底部导航栏, desc = 0:保留全部底栏，1:仅保留首页、会员专区、个人中心
+drop_more = input, "1", tag = 隐藏个人中心-更多功能, desc = 1:隐藏，0:保留
 
 [Rule]
 DOMAIN, iacc.stgw.qq.com, REJECT
 DOMAIN, tacc.video.qq.com, REJECT
+DOMAIN, v6-accvideo.wns.qq.com, REJECT
+DOMAIN, accvideo.wns.qq.com, REJECT
+DOMAIN, disp-qryapi.3g.qq.com, REJECT
 
 # DOMAIN, ad.tencentvideo.com, REJECT
 # DOMAIN, adstats.tencentvideo.com, REJECT
@@ -51,15 +60,11 @@ DOMAIN, tacc.video.qq.com, REJECT
 # IP-CIDR, 111.6.166.107/32, no-resolve, REJECT
 
 [Script]
-request if ${url} ~= /^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$/i then script("https://loon.103516.xyz/Script/TencentVideo/TencentVideo.js") with tag="[腾讯视频]请求体处理", timeout=10, requires_body=true, binary_body_mode=true
+request if ${url} ~= /^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$/i then script("https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.js", "cut_tabs={{cut_tabs}}&drop_more={{drop_more}}") with tag="[腾讯视频]tRPC Request", timeout=10, requires_body=true, binary_body_mode=true
 
-response if ${url} ~= /^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$/i then script("https://loon.103516.xyz/Script/TencentVideo/TencentVideo.js") with tag="[腾讯视频]响应体处理", timeout=10, requires_body=true, binary_body_mode=true
+response if ${url} ~= /^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$/i then script("https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.js", "cut_tabs={{cut_tabs}}&drop_more={{drop_more}}") with tag="[腾讯视频]Binary Response", timeout=10, requires_body=true, binary_body_mode=true
 
-response if ${url} ~= /^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$/i then script("https://loon.103516.xyz/Script/TencentVideo/TencentVideo.js") with tag="[腾讯视频]JCE处理", timeout=10, requires_body=true, binary_body_mode=true
-
-response if ${url} ~= /^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$/i then script("https://loon.103516.xyz/Script/TencentVideo/TencentVideo.js") with tag="[腾讯视频]配置处理", timeout=10, requires_body=true, binary_body_mode=true
-
-response if ${url} ~= /^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$/i then script("https://loon.103516.xyz/Script/TencentVideo/TencentVideo.js") with tag="[腾讯视频]配置处理", timeout=10, requires_body=true
+response if ${url} ~= /^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$/i then script("https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.js", "cut_tabs={{cut_tabs}}&drop_more={{drop_more}}") with tag="[腾讯视频]RDelivery Response", timeout=10, requires_body=true
 
 [MitM]
 hostname = i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com

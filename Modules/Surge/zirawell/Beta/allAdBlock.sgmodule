@@ -7,7 +7,7 @@
 #!basedOn=iOS
 #!surge_version=5.14.2(Build3405,SDK18.2)
 #!homepage=https://github.com/zirawell/R-Store/tree/main/Rule/Surge/README.md
-#!date=2026-11-28 14:31:59
+#!date=2026-12-02 13:04:17
 
 [Rule]
 IP-CIDR,1.202.85.193/32,REJECT,no-resolve,pre-matching
@@ -4318,8 +4318,6 @@ mgtv = type=http-response, pattern=^https?:\/\/mob-st\.bz\.mgtv\.com\/odin\/c\d\
 
 cotti = type=http-request, pattern=^https?:\/\/gateway\.cotticoffee\.com\/cotti-capi\/customer\/position\/list$, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_cotti.js, requires-body=true, max-size=0
 
-wechatAppletGeneral = type=http-response, pattern=^https?:\/\/(?>webapi|miniapp)\.qmai\.cn\/web\/catering([0-9]-apiserver)?\/advertising\/ad\/advertiseInfo, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_qmai.js, requires-body=true, max-size=0
-
 goofish = type=http-response, pattern=^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_goofish.js, requires-body=true, max-size=0
 
 xmly = type=http-response, pattern=^https?:\/\/.*\.xima.*\.com\/discovery-feed\/v\d\/mix, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_xmly.js, requires-body=true, max-size=0
@@ -4771,6 +4769,8 @@ freshippo = type=http-response, pattern=^https?:\/\/trade-acs\.m\.taobao\.com\/g
 163music = type=http-response, pattern=^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/link\/page\/discovery\/resource\/show, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_163music.js, requires-body=true, max-size=0
 
 amap = type=http-response, pattern=^https?:\/\/m\d\.amap\.com\/ws\/shield\/search_poi\/(homepage|mps|search\/sp|sug|tips_operation_location), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_amap.js, requires-body=true, max-size=0
+
+wechatAppletGeneral = type=http-response, pattern=^https?:\/\/(?>webapi|miniapp)\.qmai\.cn\/web\/(?>catering([0-9]-apiserver)?|cmk-center)\/advertising\/ad\/advertiseInfo, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_qmai.js, requires-body=true, max-size=0
 
 wjx = type=http-response, pattern=^https?:\/\/kaoshi\.wjx\.top\/wjx\/join\/completemobile, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_wjx.js, requires-body=true, max-size=0
 

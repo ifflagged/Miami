@@ -7,7 +7,7 @@
 #!basedOn=iOS
 #!surge_version=5.14.2(Build3405,SDK18.2)
 #!homepage=https://github.com/zirawell/R-Store/tree/main/Rule/Surge/README.md
-#!date=2026-11-28 14:31:59
+#!date=2026-12-02 13:04:17
 
 [Rule]
 IP-CIDR,1.202.85.193/32,REJECT,no-resolve
@@ -3255,8 +3255,6 @@ response if ${url} ~= /^https?:\/\/mob-st\.bz\.mgtv\.com\/odin\/c\d\/channel\/in
 
 request if ${url} ~= /^https?:\/\/gateway\.cotticoffee\.com\/cotti-capi\/customer\/position\/list$/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_cotti.js") with tag="cotti", requires_body=true
 
-response if ${url} ~= /^https?:\/\/(?>webapi|miniapp)\.qmai\.cn\/web\/catering([0-9]-apiserver)?\/advertising\/ad\/advertiseInfo/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_qmai.js") with tag="wechatAppletGeneral", requires_body=true
-
 response if ${url} ~= /^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\//i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_goofish.js") with tag="goofish", requires_body=true
 
 response if ${url} ~= /^https?:\/\/.*\.xima.*\.com\/discovery-feed\/v\d\/mix/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_xmly.js") with tag="xmly", requires_body=true
@@ -3708,6 +3706,8 @@ response if ${url} ~= /^https?:\/\/trade-acs\.m\.taobao\.com\/gw\/mtop\.trade\.q
 response if ${url} ~= /^https?:\/\/interface\d?\.music\.163\.com\/w?e?api\/link\/page\/discovery\/resource\/show/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_163music.js") with tag="163music", requires_body=true
 
 response if ${url} ~= /^https?:\/\/m\d\.amap\.com\/ws\/shield\/search_poi\/(homepage|mps|search\/sp|sug|tips_operation_location)/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_amap.js") with tag="amap", requires_body=true
+
+response if ${url} ~= /^https?:\/\/(?>webapi|miniapp)\.qmai\.cn\/web\/(?>catering([0-9]-apiserver)?|cmk-center)\/advertising\/ad\/advertiseInfo/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_qmai.js") with tag="wechatAppletGeneral", requires_body=true
 
 response if ${url} ~= /^https?:\/\/kaoshi\.wjx\.top\/wjx\/join\/completemobile/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdBlock/zirawell_wjx.js") with tag="wjx", requires_body=true
 

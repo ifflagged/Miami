@@ -7,7 +7,7 @@
 #!homepage=https://github.com/zirawell/R-Store
 #!raw-url=https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/QuanX/Adblock/All/rewrite/allAdRewrite.conf
 #!tg-group=https://t.me/RStoreCom
-#!date=2026-11-28 14:31:56
+#!date=2026-12-02 13:04:14
 
 [URL Rewrite]
 ^https?:\/\/app\.peopleapp\.com\/Api\/\d+/HomeApi\/(?>adv|getAdvertImage) - reject
@@ -2410,7 +2410,7 @@ replaceBody = type=http-response, pattern=^https?:\/\/chl\.tf\.cn\/channelmg\/sy
 
 foliday = type=http-response, pattern=^https?:\/\/apis\.folidaymall\.com\/online\/capi\/component\/getPageComponents, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdRewrite/zirawell_foliday.js, requires-body=true, max-size=-1, timeout=60
 
-qmai = type=http-response, pattern=^https?:\/\/(?>webapi|miniapp)\.qmai\.cn\/web\/catering([0-9]-apiserver)?\/advertising\/ad\/advertiseInfo, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdRewrite/zirawell_qmai.js, requires-body=true, max-size=-1, timeout=60
+qmai = type=http-response, pattern=^https?:\/\/(?>webapi|miniapp)\.qmai\.cn\/web\/(?>catering([0-9]-apiserver)?|cmk-center)\/advertising\/ad\/advertiseInfo, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdRewrite/zirawell_qmai.js, requires-body=true, max-size=-1, timeout=60
 
 wechatApplet = type=http-response, pattern=^https?:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/zirawell/allAdRewrite/zirawell_wechatApplet.js, requires-body=true, max-size=-1, timeout=60
 
