@@ -1,4 +1,4 @@
-#规则数量:446
+#规则数量:436
 #不支持的规则数量:0
 #已排除的规则数量:0
 
@@ -235,16 +235,6 @@ DOMAIN,https://sub.store/download/local
 DOMAIN,icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/SubStore.png
 DOMAIN,hidden: false
 DOMAIN,rules:
-DOMAIN,rule_set:
-DOMAIN,name: 腾讯视频去广告@奶思
-DOMAIN,match: https://github.com/fmz200/wool_scripts/raw/main/Loon/rule/TencentVideo.list
-DOMAIN,policy: REJECT
-DOMAIN,disabled: false
-DOMAIN,rule_set:
-DOMAIN,name: 广告拦截合集@奶思
-DOMAIN,match: https://github.com/fmz200/wool_scripts/raw/main/Loon/rule/rejectAd.list
-DOMAIN,policy: REJECT
-DOMAIN,disabled: false
 DOMAIN,domain_suffix:
 DOMAIN,match: boxjs.com
 DOMAIN,policy: 兜底策略
