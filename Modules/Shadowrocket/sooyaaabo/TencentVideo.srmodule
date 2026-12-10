@@ -18,13 +18,6 @@ DOMAIN,v6-accvideo.wns.qq.com,REJECT
 DOMAIN,accvideo.wns.qq.com,REJECT
 DOMAIN,disp-qryapi.3g.qq.com,REJECT
 
-[Script]
-[腾讯视频]tRPC Request = type=http-request, pattern=(?i)^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/sooyaaabo/TencentVideo/Hey-sayiwanna_Txvideoad.surge.js, requires-body=true, binary-body-mode=true, timeout=10, argument="cut_tabs={{{{cut_tabs}}}}&drop_more={{{{drop_more}}}}"
-
-[腾讯视频]Binary Response = type=http-response, pattern=(?i)^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/sooyaaabo/TencentVideo/Hey-sayiwanna_Txvideoad.surge.js, requires-body=true, binary-body-mode=true, timeout=10, argument="cut_tabs={{{{cut_tabs}}}}&drop_more={{{{drop_more}}}}"
-
-[腾讯视频]RDelivery Response = type=http-response, pattern=(?i)^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/sooyaaabo/TencentVideo/Hey-sayiwanna_Txvideoad.surge.js, requires-body=true, timeout=10, argument="cut_tabs={{{{cut_tabs}}}}&drop_more={{{{drop_more}}}}"
-
 [MITM]
 hostname = %APPEND% i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com
 

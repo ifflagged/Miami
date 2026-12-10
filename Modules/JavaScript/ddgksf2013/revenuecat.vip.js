@@ -94,7 +94,7 @@ const mapping = {
   'DecibelMeter/': ['Premium'],
   'nbcamera/': ['patron','com.andyworks.camera.yearlyPatron'],
   '1Blocker': ['premium'],
-  'VSCO': ['membership'],
+  'VSCO': ['pro','vscopro_global_5999_annual_7D_free'],
   'UTC': ['Entitlement.Pro'],
   '%E8%AC%8E%E5%BA%95%E9%BB%91%E8%86%A0': ['Entitlement.Pro'],
   '%E8%AC%8E%E5%BA%95%E6%99%82%E9%90%98': ['Entitlement.Pro'],
