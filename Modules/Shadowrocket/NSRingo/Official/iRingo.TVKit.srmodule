@@ -1,0 +1,26 @@
+#!name =  iRingo: 📺 TVKit
+#!desc = 全面自定义「TV app」功能
+#!openUrl = https://nsringo.github.io/preferences/
+#!author = VirgilClyne[https://github.com/VirgilClyne]
+#!homepage = https://NSRingo.github.io/guide/apple-tv
+#!icon = https://developer.apple.com/assets/elements/icons/apple-tv/apple-tv-128x128.png
+#!category =  iRingo
+#!date = 2026-12-11 10:21:37
+#!version = 4.0.0
+
+[Rule]
+DOMAIN,known-issues.apple.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/play-cdn\.itunes\.apple\.com https://play.itunes.apple.com header
+^https?:\/\/play-edge-cdn\.itunes\.apple\.com https://play-edge.itunes.apple.com header
+
+[Script]
+PreferencePanes.API = type=http-request, pattern=^https:\/\/nsringo\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$, requires-body=1, max-size=65536, script-path=https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.1/api.js
+📺 TVKit.Config = type=http-request, pattern=^https:\/\/nsringo\.github\.io\/api\/TVKit(?:\?.*)?$, script-path=https://github.com/NSRingo/TVKit/releases/download/v4.0.0/config.bundle.js
+📺 TVKit.uts.request = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/, requires-body=1, script-path=https://github.com/NSRingo/TVKit/releases/download/v4.0.0/request.bundle.js, argument=
+📺 TVKit.uts.response = type=http-response, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/, requires-body=1, script-path=https://github.com/NSRingo/TVKit/releases/download/v4.0.0/response.bundle.js, argument=
+📺 TVKit.umc.request = type=http-request, pattern=^https?:\/\/umc-tempo-api\.apple\.com\/(v1|v2|v3)\/, requires-body=1, script-path=https://github.com/NSRingo/TVKit/releases/download/v4.0.0/request.bundle.js, argument=
+
+[MITM]
+hostname = %APPEND% uts-api.itunes.apple.com, umc-tempo-api.apple.com, play-cdn.itunes.apple.com, play-edge-cdn.itunes.apple.com, nsringo.github.io
