@@ -1,0 +1,20 @@
+#!name= iRingo: 📺 TVKit (Rewrite)
+#!desc=全面自定义「TV app」功能
+#!author=VirgilClyne[https://github.com/VirgilClyne]
+#!icon=icon not found
+#!tag=NSRingo
+#!homepage=https://NSRingo.github.io/guide/apple-tv
+#!date=2026-12-11 10:21:41
+
+[Rule]
+DOMAIN,known-issues.apple.com,REJECT-DROP
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/play-cdn\.itunes\.apple\.com/i then url.replace("https://play.itunes.apple.com")
+request if ${url} ~= /^https?:\/\/play-edge-cdn\.itunes\.apple\.com/i then url.replace("https://play-edge.itunes.apple.com")
+request if ${url} ~= /^https?:\/\/uts-api\.itunes\.apple\.com\/(uts\/(?:v1|v2|v3)\/.*)/i then url.replace("https://{endpoint}/$1")
+request if ${url} ~= /^https?:\/\/umc-tempo-api\.apple\.com\/((?:v1|v2|v3)\/.*)/i then url.replace("https://{endpoint}/$1")
+
+[MITM]
+hostname = uts-api.itunes.apple.com, umc-tempo-api.apple.com, play-cdn.itunes.apple.com, play-edge-cdn.itunes.apple.com
+
