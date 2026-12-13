@@ -1,4 +1,4 @@
-#规则数量:3
+#规则数量:4
 #不支持的规则数量:0
 #已排除的规则数量:0
 
@@ -8,3 +8,4 @@ payload:
   - DOMAIN,log.cmbchina.com
   - DOMAIN,mbads.paas.cmbchina.com
   - DOMAIN,yl.zh.cmbchina.com
+  - DOMAIN,sodefaultwordapi.paas.cmbchina.com

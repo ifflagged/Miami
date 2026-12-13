@@ -1,4 +1,4 @@
-#规则数量:436
+#规则数量:431
 #不支持的规则数量:0
 #已排除的规则数量:0
 
@@ -404,11 +404,6 @@ payload:
   - DOMAIN,gist.githubusercontent.com
   - DOMAIN,github.com
   - DOMAIN,modules:
-  - DOMAIN,url: https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Surge/module/XWebAds.module
-  - DOMAIN,enabled: true
-  - DOMAIN,name: 微博去广告&净化
-  - DOMAIN,url: https://github.com/fmz200/wool_scripts/raw/main/Surge/module/weibo.module
-  - DOMAIN,enabled: true
   - DOMAIN,name: 广告拦截&净化合集
   - DOMAIN,url: https://github.com/fmz200/wool_scripts/raw/main/Surge/module/blockAds.module
   - DOMAIN,enabled: true
