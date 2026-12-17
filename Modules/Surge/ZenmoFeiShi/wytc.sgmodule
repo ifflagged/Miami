@@ -1,0 +1,15 @@
+#!name=芜优停车 签到与积分任务
+#!desc=wytc
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-12-17
+
+[Script]
+wytc = type=http-request, pattern=^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wytc/ZenmoFeiShi_wytc.js, timeout=60
+
+wytc = type=http-response, pattern=^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wytc/ZenmoFeiShi_wytc.js, requires-body=true, max-size=-1, timeout=60
+
+[MITM]
+hostname = %APPEND% parking.whcsbc.com
+

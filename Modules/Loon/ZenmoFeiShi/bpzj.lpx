@@ -1,0 +1,13 @@
+#!name=表盘专辑 解锁会员
+#!desc=bpzj
+#!author=怎么肥事
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2025-05-13
+
+[Script]
+response if ${url} ~= /^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/bpzj/ZenmoFeiShi_BPZJ.js") with tag="BPZJ", timeout=60, requires_body=true
+
+[MITM]
+hostname = buy.itunes.apple.com
+

@@ -1,0 +1,13 @@
+#!name=锅圈食汇 签到与积分任务
+#!desc=guoquan
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-12-13
+
+[Script]
+request if ${url} ~= /^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup)/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/guoquan/ZenmoFeiShi_GQSH.js") with tag="GQSH", timeout=60
+
+[MITM]
+hostname = apigw.zzgqsh.com
+

@@ -1,0 +1,15 @@
+#!name=蔚来 签到与惊喜商城
+#!desc=nio
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-12-14
+
+[Script]
+NIO = type=http-request, pattern=^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/nio/ZenmoFeiShi_NIO.js, timeout=60
+
+NIO = type=http-request, pattern=^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/nio/ZenmoFeiShi_NIO.js, timeout=60
+
+[MITM]
+hostname = %APPEND% app.nio.com, gateway-front-external.nio.com
+

@@ -1,0 +1,15 @@
+#!name=皖小能/芜湖充换电 签到
+#!desc=wxnwhchd
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-12-15
+
+[Script]
+wxnwhchd = type=http-response, pattern=^https:\/\/ahzhyy\.ahcce\.com\/api\/+recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wxnwhchd/ZenmoFeiShi_wxnwhchd.js, requires-body=true, max-size=-1, timeout=60
+
+wxnwhchd = type=http-request, pattern=^https:\/\/ahzhyy\.ahcce\.com\/api\/+recharge-(mini-program\/mt|mobile\/app)\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wxnwhchd/ZenmoFeiShi_wxnwhchd.js, timeout=60
+
+[MITM]
+hostname = %APPEND% ahzhyy.ahcce.com
+

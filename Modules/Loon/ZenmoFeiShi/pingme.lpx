@@ -1,0 +1,13 @@
+#!name=PingMe 签到+视频奖励
+#!desc=pingme
+#!author=怎么肥事
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-06-29
+
+[Script]
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/PingMe.js") with tag="PingMe", timeout=60
+
+[MITM]
+hostname = api.pingmeapp.net
+
