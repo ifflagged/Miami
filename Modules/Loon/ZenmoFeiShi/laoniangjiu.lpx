@@ -1,0 +1,15 @@
+#!name=老娘舅中式快餐 签到与积分商城
+#!desc=laoniangjiu
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-12-17
+
+[Script]
+request if ${url} ~= /^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.*/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/laoniangjiu/ZenmoFeiShi_laoniangjiu.js") with tag="laoniangjiu", timeout=60
+
+response if ${url} ~= /^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/laoniangjiu/ZenmoFeiShi_laoniangjiu.js") with tag="laoniangjiu", timeout=60, requires_body=true
+
+[MITM]
+hostname = webapi.qmai.cn, qmwebapi.qmai.cn
+

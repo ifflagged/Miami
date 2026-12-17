@@ -3,7 +3,7 @@
 #!author=TG@ZenMoFiShi
 #!icon=icon not found
 #!category=ZenmoFeiShi
-#!update=2026-12-13
+#!update=2026-12-17
 
 [Script]
 GQSH = type=http-request, pattern=^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/guoquan/ZenmoFeiShi_GQSH.js, timeout=60
