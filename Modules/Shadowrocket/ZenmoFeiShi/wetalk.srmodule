@@ -1,0 +1,13 @@
+#!name=WeTalk 签到与视频奖励
+#!desc=wetalk
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-09-15
+
+[Script]
+WeTalk = type=http-request, pattern=^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBonus|checkIn|videoBonus), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_WeTalk.js, timeout=60
+
+[MITM]
+hostname = %APPEND% api.wetalkapp.com
+

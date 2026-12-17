@@ -1,0 +1,13 @@
+#!name=莱充 签到与视频任务
+#!desc=laichong
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-12-15
+
+[Script]
+LaiChong = type=http-request, pattern=^https:\/\/saas\.laichon\.com\/api\/app\/.*, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/laichong/ZenmoFeiShi_LaiChong.js, timeout=60
+
+[MITM]
+hostname = %APPEND% saas.laichon.com
+

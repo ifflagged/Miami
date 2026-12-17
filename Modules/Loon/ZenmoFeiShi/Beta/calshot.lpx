@@ -1,0 +1,13 @@
+#!name=CalShot 每日打卡
+#!desc=calshot
+#!author=怎么肥事
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-07-04
+
+[Script]
+request if ${url} ~= /^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile)/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/calshot/ZenmoFeiShi_CalShot.js") with tag="CalShot", timeout=60
+
+[MITM]
+hostname = calshotapi.sdtsdt.net
+

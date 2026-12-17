@@ -1,0 +1,13 @@
+#!name=GyrfalconVPN 解锁 VIP 节点
+#!desc=gyrfalcon
+#!author=怎么肥事
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-04-17
+
+[Script]
+gyrfalcon_unlock = type=http-response, pattern=^https://www\.hillnohouse\.com/freev/free_city, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/gyrfalcon/ZenmoFeiShi_gyrfalcon_unlock.js, requires-body=true, max-size=-1, timeout=60
+
+[MITM]
+hostname = %APPEND% www.hillnohouse.com
+

@@ -1,0 +1,15 @@
+#!name=QQ音乐 签到与全部金币任务
+#!desc=qqmusic
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-12-17
+
+[Script]
+request if ${url} ~= /^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?.*_webcgikey=(?:GetSignInSummary|TaskActDataReport).*/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/qqmusic/ZenmoFeiShi_qqmusic.js") with tag="qqmusic", timeout=60, requires_body=true
+
+request if ${url} ~= /^https:\/\/tmead\.y\.qq\.com\/maproxy\/getInfo/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/qqmusic/ZenmoFeiShi_qqmusic.js") with tag="qqmusic", timeout=60, requires_body=true
+
+[MITM]
+hostname = u6.y.qq.com, tmead.y.qq.com
+

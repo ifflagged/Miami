@@ -1,0 +1,13 @@
+#!name=星星充电 签到与任务
+#!desc=xxcd
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-12-16
+
+[Script]
+request if ${url} ~= /^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/xxcd/ZenmoFeiShi_XXCD.js") with tag="XXCD", timeout=60
+
+[MITM]
+hostname = gateway.starcharge.com, gateway.sccncdn.com
+

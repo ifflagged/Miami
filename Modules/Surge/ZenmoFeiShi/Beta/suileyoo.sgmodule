@@ -1,0 +1,13 @@
+#!name=随乐游 签到
+#!desc=suileyoo
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2025-07-04
+
+[Script]
+SLY = type=http-request, pattern=^https:\/\/m\.suileyoo\.com\/api\/user\/profile, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/suileyoo/ZenmoFeiShi_SLY.js, timeout=60
+
+[MITM]
+hostname = %APPEND% m.suileyoo.com
+

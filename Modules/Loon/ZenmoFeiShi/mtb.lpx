@@ -1,0 +1,12 @@
+#!name=磨题帮 解锁会员
+#!desc=mtb
+#!author=怎么肥事
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+
+[Script]
+response if ${url} ~= /^https:\/\/motibang\.com:8001\/api\/1\/user\/info/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/mtb/ZenmoFeiShi_MTB.js") with tag="MTB", timeout=60, requires_body=true
+
+[MITM]
+hostname = motibang.com
+

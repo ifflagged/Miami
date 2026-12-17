@@ -1,0 +1,13 @@
+#!name=一点万象 签到
+#!desc=mixc
+#!author=怎么肥事
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-06-13
+
+[Script]
+request if ${url} ~= /^https?:\/\/app\.mixcapp\.com\/mixc\/gateway/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/mixc/ZenmoFeiShi_mixc_signin.js") with tag="mixc_signin", timeout=60, requires_body=true
+
+[MITM]
+hostname = app.mixcapp.com
+

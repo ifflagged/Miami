@@ -1,0 +1,13 @@
+#!name=WeTalk 签到与视频奖励
+#!desc=wetalk
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-09-15
+
+[Script]
+request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBonus|checkIn|videoBonus)/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_WeTalk.js") with tag="WeTalk", timeout=60
+
+[MITM]
+hostname = api.wetalkapp.com
+
