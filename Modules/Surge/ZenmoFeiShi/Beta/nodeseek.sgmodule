@@ -1,0 +1,13 @@
+#!name=NS论坛 签到
+#!desc=nodeseek
+#!author=怎么肥事
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-04-08
+
+[Script]
+Nodeseek_NsCheckin = type=http-request, pattern=^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?(?:[^#?&]+&)*readme=1$, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/nodeseek/ZenmoFeiShi_Nodeseek_NsCheckin.js, timeout=60
+
+[MITM]
+hostname = %APPEND% www.nodeseek.com
+

@@ -1,12 +1,14 @@
 #!name=PingMe 签到+视频奖励
 #!desc=pingme
-#!author=怎么肥事
+#!author=TG@ZenMoFiShi
 #!icon=icon not found
 #!tag=ZenmoFeiShi
-#!update=2026-06-29
+#!update=2026-12-17
 
 [Script]
-request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/PingMe.js") with tag="PingMe", timeout=60
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pingme/ZenmoFeiShi_pingme.js") with tag="pingme", timeout=60
+
+response if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pingme/ZenmoFeiShi_pingme.js") with tag="pingme", timeout=60, requires_body=true
 
 [MITM]
 hostname = api.pingmeapp.net

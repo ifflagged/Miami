@@ -3,10 +3,12 @@
 #!author=TG@ZenMoFiShi
 #!icon=icon not found
 #!category=ZenmoFeiShi
-#!update=2026-09-15
+#!update=2026-12-17
 
 [Script]
-WeTalk = type=http-request, pattern=^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBonus|checkIn|videoBonus), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_WeTalk.js, timeout=60
+wetalk = type=http-request, pattern=^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_wetalk.js, timeout=60
+
+wetalk = type=http-response, pattern=^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_wetalk.js, requires-body=true, max-size=-1, timeout=60
 
 [MITM]
 hostname = %APPEND% api.wetalkapp.com
