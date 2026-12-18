@@ -1,0 +1,17 @@
+#!name=XClean
+#!desc=XClean
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-12-18
+
+[Script]
+response if ${url} ~= /^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail|UserTweets|UserTweetsAndReplies|UserMedia|UserOriginalsTimeline|UserRepliesTimeline|UserRepostsTimeline|UserPhotoTimeline|UserVideoTimeline|UserHighlightsTweets|UserArticlesTweets|UserSuperFollowTweets|UserLiveTimeline|SearchTimeline|ListLatestTweetsTimeline|ListRankedTweetsTimeline|CommunityTweetsTimeline|ExplorePage|GenericTimelineById|Bookmarks|BookmarkFolderTimeline|Likes)/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/XClean/ZenmoFeiShi_XClean.js") with tag="XClean.js?v=1.3", timeout=60, requires_body=true
+
+response if ${url} ~= /^https:\/\/x\.com\/(?!i\/api\/|sw\.js|manifest\.json)/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/XClean/ZenmoFeiShi_XClean.js") with tag="XClean.js?v=1.3", timeout=60, requires_body=true
+
+response if ${url} ~= /^https:\/\/abs\.twimg\.com\/x-web\/xchat\/embed\/(?:[a-f0-9]{40}\/)?assets\/isStringUnion-[A-Za-z0-9_-]+\.js(?:\?[^#]*)?$/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/XClean/ZenmoFeiShi_XClean.js") with tag="XClean.js?v=1.3", timeout=60, requires_body=true
+
+[MITM]
+hostname = x.com, abs.twimg.com
+
