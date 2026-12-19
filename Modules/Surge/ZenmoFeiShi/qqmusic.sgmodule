@@ -1,15 +1,13 @@
-#!name=QQ音乐 签到与全部金币任务
+#!name=QQ音乐 签到与金币领奖
 #!desc=qqmusic
 #!author=TG@ZenMoFiShi
 #!icon=icon not found
 #!category=ZenmoFeiShi
-#!update=2026-12-17
+#!update=2026-12-19
 
 [Script]
-qqmusic = type=http-request, pattern=^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?.*_webcgikey=(?:GetSignInSummary|TaskActDataReport).*, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/qqmusic/ZenmoFeiShi_qqmusic.js, requires-body=true, max-size=-1, timeout=60
-
-qqmusic = type=http-request, pattern=^https:\/\/tmead\.y\.qq\.com\/maproxy\/getInfo, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/qqmusic/ZenmoFeiShi_qqmusic.js, requires-body=true, max-size=-1, timeout=60
+qqmusic.js?v=2.0 = type=http-request, pattern=^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/qqmusic/ZenmoFeiShi_qqmusic.js, requires-body=true, max-size=-1, timeout=60
 
 [MITM]
-hostname = %APPEND% u6.y.qq.com, tmead.y.qq.com
+hostname = %APPEND% u6.y.qq.com
 
