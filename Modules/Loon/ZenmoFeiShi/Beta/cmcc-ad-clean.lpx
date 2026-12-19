@@ -1,0 +1,18 @@
+#!name=中国移动 App 净化
+#!desc=去除开屏广告、首页弹窗与悬浮广告、推荐区块，精简底部导航与我的页，清除红点角标、推送、Toast 与搜索热词
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-12-19
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.png/i then reject_img(200)
+request if ${url} ~= /^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.html/i then reject(200, " ")
+request if ${url} ~= /^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit/i then reject(200)
+
+[Script]
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$)/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/cmcc-ad-clean/ZenmoFeiShi_cmcc-ad-clean.js") with tag="cmcc-ad-clean.js?v=1.0", timeout=60, requires_body=true
+
+[MITM]
+hostname = client.app.coc.10086.cn, res.app.coc.10086.cn
+

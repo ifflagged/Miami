@@ -1,0 +1,17 @@
+#!name=拼多多打卡（自动获取 CK）
+#!desc=pdddk
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-12-19
+
+[Script]
+pdddk.js?v=1.0 = type=http-request, pattern=^https:\/\/m\.pinduoduo\.net\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pdddk/ZenmoFeiShi_pdddk.js, timeout=60
+
+pdddk.js?v=1.0 = type=http-request, pattern=^https:\/\/api\.pinduoduo\.com\/api\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pdddk/ZenmoFeiShi_pdddk.js, timeout=60
+
+pdddk.js?v=1.0 = type=http-request, pattern=^https:\/\/mobile\.yangkeduo\.com\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pdddk/ZenmoFeiShi_pdddk.js, timeout=60
+
+[MITM]
+hostname = %APPEND% m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
+
