@@ -1,0 +1,17 @@
+#!name=美的服务签到
+#!desc=midea
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-12-20
+
+[Script]
+response if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/midea/ZenmoFeiShi_midea.js") with tag="midea.js?v=1.0", timeout=60, requires_body=true
+
+request if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\//i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/midea/ZenmoFeiShi_midea.js") with tag="midea.js?v=1.0", timeout=60
+
+request if ${url} ~= /^https:\/\/mcsp-api\.midea\.com\/api\//i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/midea/ZenmoFeiShi_midea.js") with tag="midea.js?v=1.0", timeout=60
+
+[MITM]
+hostname = mcsp.midea.com, mcsp-api.midea.com
+
