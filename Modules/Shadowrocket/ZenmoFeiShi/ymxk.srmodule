@@ -1,0 +1,19 @@
+#!name=悦马星空 签到
+#!desc=ymxk
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-12-21
+
+[Script]
+ymxk.js?v=1.0 = type=http-request, pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/ymxk/ZenmoFeiShi_ymxk.js, timeout=60
+
+ymxk.js?v=1.0 = type=http-response, pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)?, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/ymxk/ZenmoFeiShi_ymxk.js, requires-body=true, max-size=-1, timeout=60
+
+ymxk.js?v=1.0 = type=http-response, pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/ymxk/ZenmoFeiShi_ymxk.js, requires-body=true, max-size=-1, timeout=60
+
+ymxk.js?v=1.0 = type=http-response, pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/ymxk/ZenmoFeiShi_ymxk.js, requires-body=true, max-size=-1, timeout=60
+
+[MITM]
+hostname = %APPEND% appapi.changan-mazda.com.cn
+

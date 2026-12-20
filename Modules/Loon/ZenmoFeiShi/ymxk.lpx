@@ -1,0 +1,19 @@
+#!name=悦马星空 签到
+#!desc=ymxk
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-12-21
+
+[Script]
+request if ${url} ~= /^https:\/\/appapi\.changan-mazda\.com\.cn\//i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/ymxk/ZenmoFeiShi_ymxk.js") with tag="ymxk.js?v=1.0", timeout=60
+
+response if ${url} ~= /^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)?/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/ymxk/ZenmoFeiShi_ymxk.js") with tag="ymxk.js?v=1.0", timeout=60, requires_body=true
+
+response if ${url} ~= /^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/ymxk/ZenmoFeiShi_ymxk.js") with tag="ymxk.js?v=1.0", timeout=60, requires_body=true
+
+response if ${url} ~= /^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/ymxk/ZenmoFeiShi_ymxk.js") with tag="ymxk.js?v=1.0", timeout=60, requires_body=true
+
+[MITM]
+hostname = appapi.changan-mazda.com.cn
+
