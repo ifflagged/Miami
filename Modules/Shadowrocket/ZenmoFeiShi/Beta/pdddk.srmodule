@@ -3,14 +3,14 @@
 #!author=TG@ZenMoFiShi
 #!icon=icon not found
 #!category=ZenmoFeiShi
-#!update=2026-12-19
+#!update=2026-12-21
 
 [Script]
-pdddk.js?v=1.0 = type=http-request, pattern=^https:\/\/m\.pinduoduo\.net\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pdddk/ZenmoFeiShi_pdddk.js, timeout=60
+pdddk.js?v=1.2 = type=http-request, pattern=^https:\/\/m\.pinduoduo\.net\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pdddk/ZenmoFeiShi_pdddk.js, timeout=60
 
-pdddk.js?v=1.0 = type=http-request, pattern=^https:\/\/api\.pinduoduo\.com\/api\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pdddk/ZenmoFeiShi_pdddk.js, timeout=60
+pdddk.js?v=1.2 = type=http-request, pattern=^https:\/\/api\.pinduoduo\.com\/api\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pdddk/ZenmoFeiShi_pdddk.js, timeout=60
 
-pdddk.js?v=1.0 = type=http-request, pattern=^https:\/\/mobile\.yangkeduo\.com\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pdddk/ZenmoFeiShi_pdddk.js, timeout=60
+pdddk.js?v=1.2 = type=http-request, pattern=^https:\/\/mobile\.yangkeduo\.com\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pdddk/ZenmoFeiShi_pdddk.js, timeout=60
 
 [MITM]
 hostname = %APPEND% m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
