@@ -1,9 +1,9 @@
 #!name=YouTube 自动增强
-#!desc=去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译
+#!desc=去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与双通道翻译（百度优先 / GLM 后台补全）
 #!author=TG@ZenMoFiShi
 #!icon=icon not found
 #!category=ZenmoFeiShi
-#!update=2026-12-16
+#!update=2026-12-23
 
 [URL Rewrite]
 ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+) https://$1$2$3 302
@@ -28,11 +28,11 @@ yt-auto-request = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.co
 
 yt-auto-request = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?.*)?$, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/Youtube/ZenmoFeiShi_yt-auto-request.js, requires-body=true, max-size=-1, timeout=60
 
-yt-auto-response = type=http-response, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/Youtube/ZenmoFeiShi_yt-auto-response.js, requires-body=true, max-size=-1, timeout=60
+yt-auto-response.js?v=1.2 = type=http-response, pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/Youtube/ZenmoFeiShi_yt-auto-response.js, requires-body=true, max-size=-1, timeout=60
 
-yt-auto-response = type=http-response, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/Youtube/ZenmoFeiShi_yt-auto-response.js, requires-body=true, max-size=-1, timeout=60
+yt-auto-response.js?v=1.2 = type=http-response, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/Youtube/ZenmoFeiShi_yt-auto-response.js, requires-body=true, max-size=-1, timeout=60
 
-yt-auto-response = type=http-response, pattern=^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/Youtube/ZenmoFeiShi_yt-auto-response.js, requires-body=true, max-size=-1, timeout=60
+yt-auto-response.js?v=1.2 = type=http-response, pattern=^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/Youtube/ZenmoFeiShi_yt-auto-response.js, requires-body=true, max-size=-1, timeout=60
 
 [MITM]
 hostname = %APPEND% *.googlevideo.com, www.youtube.com, m.youtube.com, s.youtube.com, youtubei.googleapis.com
