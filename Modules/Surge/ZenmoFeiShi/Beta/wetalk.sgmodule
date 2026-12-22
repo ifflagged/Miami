@@ -3,12 +3,12 @@
 #!author=TG@ZenMoFiShi
 #!icon=icon not found
 #!category=ZenmoFeiShi
-#!update=2026-12-17
+#!update=2026-12-22
 
 [Script]
-wetalk = type=http-request, pattern=^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_wetalk.js, timeout=60
+wetalk.js?v=1.0 = type=http-request, pattern=^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_wetalk.js, timeout=60
 
-wetalk = type=http-response, pattern=^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_wetalk.js, requires-body=true, max-size=-1, timeout=60
+wetalk.js?v=1.0 = type=http-response, pattern=^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_wetalk.js, requires-body=true, max-size=-1, timeout=60
 
 [MITM]
 hostname = %APPEND% api.wetalkapp.com

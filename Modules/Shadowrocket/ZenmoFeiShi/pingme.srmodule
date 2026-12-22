@@ -3,12 +3,12 @@
 #!author=TG@ZenMoFiShi
 #!icon=icon not found
 #!category=ZenmoFeiShi
-#!update=2026-12-17
+#!update=2026-12-22
 
 [Script]
-pingme = type=http-request, pattern=^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pingme/ZenmoFeiShi_pingme.js, timeout=60
+pingme.js?v=1.0 = type=http-request, pattern=^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pingme/ZenmoFeiShi_pingme.js, timeout=60
 
-pingme = type=http-response, pattern=^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pingme/ZenmoFeiShi_pingme.js, requires-body=true, max-size=-1, timeout=60
+pingme.js?v=1.0 = type=http-response, pattern=^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/pingme/ZenmoFeiShi_pingme.js, requires-body=true, max-size=-1, timeout=60
 
 [MITM]
 hostname = %APPEND% api.pingmeapp.net

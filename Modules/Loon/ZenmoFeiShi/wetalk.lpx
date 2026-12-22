@@ -3,12 +3,12 @@
 #!author=TG@ZenMoFiShi
 #!icon=icon not found
 #!tag=ZenmoFeiShi
-#!update=2026-12-17
+#!update=2026-12-22
 
 [Script]
-request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_wetalk.js") with tag="wetalk", timeout=60
+request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_wetalk.js") with tag="wetalk.js?v=1.0", timeout=60
 
-response if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_wetalk.js") with tag="wetalk", timeout=60, requires_body=true
+response if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/wetalk/ZenmoFeiShi_wetalk.js") with tag="wetalk.js?v=1.0", timeout=60, requires_body=true
 
 [MITM]
 hostname = api.wetalkapp.com
