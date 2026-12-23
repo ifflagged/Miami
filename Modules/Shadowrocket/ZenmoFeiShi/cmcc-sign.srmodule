@@ -1,0 +1,23 @@
+#!name=中国移动签到
+#!desc=cmcc-sign
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-12-23
+
+[Script]
+cmcc_sign.js?v=1.0 = type=http-request, pattern=^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/cmcc-sign/ZenmoFeiShi_cmcc_sign.js, timeout=60
+
+cmcc_sign.js?v=1.0 = type=http-response, pattern=^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/cmcc-sign/ZenmoFeiShi_cmcc_sign.js, timeout=60
+
+cmcc_sign.js?v=1.0 = type=http-request, pattern=^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/cmcc-sign/ZenmoFeiShi_cmcc_sign.js, requires-body=true, max-size=-1, timeout=60
+
+cmcc_sign.js?v=1.0 = type=http-response, pattern=^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/cmcc-sign/ZenmoFeiShi_cmcc_sign.js, requires-body=true, max-size=-1, timeout=60
+
+cmcc_sign.js?v=1.0 = type=http-request, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/cmcc-sign/ZenmoFeiShi_cmcc_sign.js, requires-body=true, max-size=-1, timeout=60
+
+cmcc_sign.js?v=1.0 = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/cmcc-sign/ZenmoFeiShi_cmcc_sign.js, requires-body=true, max-size=-1, timeout=60
+
+[MITM]
+hostname = %APPEND% wx.10086.cn, client.app.coc.10086.cn
+
