@@ -1,0 +1,13 @@
+#!name=特来电签到
+#!desc=teld
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-12-24
+
+[Script]
+request if ${url} ~= /^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/teld/ZenmoFeiShi_teld.js") with tag="teld.js?v=1.0", timeout=60
+
+[MITM]
+hostname = sgi.teld.cn, sgi.teld.cc
+

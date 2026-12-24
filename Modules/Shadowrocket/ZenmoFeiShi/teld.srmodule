@@ -1,0 +1,13 @@
+#!name=特来电签到
+#!desc=teld
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-12-24
+
+[Script]
+teld.js?v=1.0 = type=http-request, pattern=^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/teld/ZenmoFeiShi_teld.js, timeout=60
+
+[MITM]
+hostname = %APPEND% sgi.teld.cn, sgi.teld.cc
+
