@@ -1,0 +1,13 @@
+#!name=一点点奶茶签到
+#!desc=alittle
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-12-24
+
+[Script]
+request if ${url} ~= /^https:\/\/crmapi\.alittle-group\.cn\//i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/alittle/ZenmoFeiShi_alittle_sign.js") with tag="alittle_sign.js?v=1.0", timeout=60
+
+[MITM]
+hostname = crmapi.alittle-group.cn
+
