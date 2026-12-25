@@ -1,0 +1,15 @@
+#!name=茉莉奶白
+#!desc=mlnb
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!tag=ZenmoFeiShi
+#!update=2026-12-25
+
+[Script]
+response if ${url} ~= /^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile)/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/mlnb/ZenmoFeiShi_mlnb.js") with tag="mlnb.js?v=1.0", timeout=60, requires_body=true
+
+request if ${url} ~= /^https?:\/\/webapi\.qmai\.cn\/web\/.*/i then script("https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/mlnb/ZenmoFeiShi_mlnb.js") with tag="mlnb.js?v=1.0", timeout=60
+
+[MITM]
+hostname = webapi.qmai.cn
+

@@ -1,0 +1,15 @@
+#!name=茉莉奶白
+#!desc=mlnb
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-12-25
+
+[Script]
+mlnb.js?v=1.0 = type=http-response, pattern=^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/mlnb/ZenmoFeiShi_mlnb.js, requires-body=true, max-size=-1, timeout=60
+
+mlnb.js?v=1.0 = type=http-request, pattern=^https?:\/\/webapi\.qmai\.cn\/web\/.*, script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/mlnb/ZenmoFeiShi_mlnb.js, timeout=60
+
+[MITM]
+hostname = %APPEND% webapi.qmai.cn
+
