@@ -1,0 +1,15 @@
+#!name=奶茶先生
+#!desc=ncxs
+#!author=TG@ZenMoFiShi
+#!icon=icon not found
+#!category=ZenmoFeiShi
+#!update=2026-12-25
+
+[Script]
+ncxs.js?v=1.0 = type=http-request, pattern=^https?:\/\/(?:pos|rms)\.meituan\.com\/(?:api\/v1\/crm\/|api\/v1\/rmsmina\/|diancan\/api\/), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/ncxs/ZenmoFeiShi_ncxs.js, timeout=60
+
+ncxs.js?v=1.0 = type=http-response, pattern=^https?:\/\/pos\.meituan\.com\/api\/v1\/adapters\/crm\/member\/(?:login|register), script-path=https://github.com/ifflagged/Miami/raw/main/Modules/JavaScript/ZenmoFeiShi/ncxs/ZenmoFeiShi_ncxs.js, requires-body=true, max-size=-1, timeout=60
+
+[MITM]
+hostname = %APPEND% pos.meituan.com, rms.meituan.com
+
